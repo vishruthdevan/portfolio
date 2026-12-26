@@ -1,0 +1,18 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import CvSection from '../components/CvSection.astro';
+import RoleEntry from '../components/RoleEntry.astro';
+import { getExperience } from '../lib/cv';
+import { SITE } from '../site';
+
+const companies = await getExperience();
+const names = companies.map((c) => c.company);
+const description = `${SITE.author}'s work experience at ${names.slice(0, -1).join(', ')} and ${names.at(-1)}.`;
+---
+<PageLayout title="Experience" description={description}>
+  {companies.map(({ company, roles }) => (
+    <CvSection heading={company}>
+      {roles.map((role) => <RoleEntry role={role} />)}
+    </CvSection>
+  ))}
+</PageLayout>

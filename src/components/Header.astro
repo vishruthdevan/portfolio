@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { MENU, SITE } from '../config';
+import { MENU, SITE } from '../site';
 
 const current = Astro.url.pathname;
 ---
@@ -30,3 +30,71 @@ const current = Astro.url.pathname;
     </ul>
   </nav>
 </header>
+
+<style>
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    max-width: calc(var(--nav-width) + var(--gap) * 2);
+    margin-inline: auto;
+    line-height: var(--header-height);
+  }
+
+  .logo,
+  #menu {
+    display: flex;
+    margin: auto var(--gap);
+  }
+
+  .logo {
+    flex-wrap: inherit;
+  }
+
+  .logo a {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .logo-switches {
+    display: inline-flex;
+    flex-wrap: inherit;
+    margin: auto 4px;
+  }
+
+  #theme-toggle {
+    font-size: 26px;
+    margin: auto 4px;
+  }
+
+  #menu {
+    list-style: none;
+    padding: 0;
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+
+  #menu li + li {
+    margin-inline-start: var(--gap);
+  }
+
+  #menu a {
+    display: block;
+    font-size: 16px;
+    color: var(--secondary);
+    transition: color 0.15s;
+  }
+
+  #menu a:hover,
+  #menu .active {
+    color: var(--primary);
+  }
+
+  #menu .active {
+    font-weight: 500;
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+</style>

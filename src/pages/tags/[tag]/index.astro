@@ -13,7 +13,7 @@ const { name, posts } = Astro.props;
 const { tag } = Astro.params;
 const rss = `/tags/${tag}/index.xml`;
 ---
-<BaseLayout title={tagLabel(name)} path={`/tags/${tag}/`} bodyClass="list" rss={rss}>
+<BaseLayout title={tagLabel(name)} path={`/tags/${tag}/`} rss={rss}>
   <ListHeader
     title={tagLabel(name)}
     crumbs={[{ name: 'Home', url: '/' }, { name: 'Tags', url: '/tags/' }]}

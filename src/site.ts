@@ -1,4 +1,4 @@
-// Site settings (formerly hugo.yml).
+// Site settings: metadata, homepage profile, menu and social links.
 
 export const SITE = {
   url: 'https://vishruth.dev',

@@ -1,12 +1,10 @@
-import { getCollection } from 'astro:content';
 import { getPosts, getTags } from '../lib/posts';
-import { SITE } from '../config';
+import { SITE } from '../site';
 
-// Same URL as Hugo's sitemap, so the one registered with search engines keeps working.
+// Served at /sitemap.xml, the URL already registered with search engines.
 export async function GET() {
   const posts = await getPosts();
   const latest = posts[0]?.data.date;
-  const pages = await getCollection('pages', ({ data }) => !data.draft);
   const tags = await getTags();
 
   const entries: { path: string; lastmod?: string }[] = [
@@ -15,7 +13,9 @@ export async function GET() {
     ...posts.map((p) => ({ path: `/posts/${p.id}/`, lastmod: p.data.date })),
     { path: '/tags/', lastmod: latest },
     ...[...tags].map(([slug, { posts }]) => ({ path: `/tags/${slug}/`, lastmod: posts[0].data.date })),
-    ...pages.map((p) => ({ path: `/${p.id}/` })),
+    { path: '/about/' },
+    { path: '/education/' },
+    { path: '/experience/' },
   ];
 
   const urls = entries

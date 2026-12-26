@@ -1,5 +1,5 @@
 // Usage: npm run new -- "Post Title"
-// Creates src/content/posts/<title>.md as a draft (replaces `hugo new posts/...`).
+// Creates src/content/posts/<slug>.md as a draft.
 import { existsSync, writeFileSync } from 'node:fs';
 
 const title = process.argv.slice(2).join(' ').trim();
@@ -8,7 +8,9 @@ if (!title) {
   process.exit(1);
 }
 
-const file = `src/content/posts/${title.toLowerCase()}.md`;
+// The filename is the URL slug: "Can't Tell" -> cant-tell.md -> /posts/cant-tell/
+const slug = title.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const file = `src/content/posts/${slug}.md`;
 if (existsSync(file)) {
   console.error(`${file} already exists`);
   process.exit(1);

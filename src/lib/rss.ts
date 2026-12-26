@@ -1,6 +1,6 @@
 import type { Post } from './posts';
 import { rfc822 } from './dates';
-import { SITE } from '../config';
+import { SITE } from '../site';
 
 const escape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');

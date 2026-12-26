@@ -1,0 +1,43 @@
+---
+// A titled page: about (Markdown) and the experience and education pages.
+import BaseLayout from './BaseLayout.astro';
+import { absolute } from '../lib/posts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Set by Astro for Markdown pages (src/pages/*.md). */
+  frontmatter?: { title: string; description?: string; autoSummary?: string };
+  /** Wrap the content in Markdown prose styles (on for Markdown pages). */
+  prose?: boolean;
+}
+
+const { frontmatter, prose = Boolean(frontmatter) } = Astro.props;
+const title = Astro.props.title ?? frontmatter?.title ?? '';
+const description = Astro.props.description ?? frontmatter?.description ?? frontmatter?.autoSummary;
+const path = Astro.url.pathname;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  article={{}}
+  jsonLd={[{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ '@type': 'ListItem', position: 1, name: title, item: absolute(path) }],
+  }]}
+>
+  <article>
+    <h1 class="page-title">{title}</h1>
+    <div class:list={{ 'post-content': prose }}>
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-bottom: 40px;
+  }
+</style>

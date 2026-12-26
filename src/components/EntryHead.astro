@@ -1,0 +1,53 @@
+---
+// Title on the left, dates on the right, an optional quiet line below.
+interface Props {
+  title: string;
+  dates: string;
+  detail?: string;
+}
+const { title, dates, detail } = Astro.props;
+---
+<div class="entry-head">
+  <div class="row">
+    <strong>{title}</strong>
+    <span class="dates">{dates}</span>
+  </div>
+  {detail && <div class="detail">{detail}</div>}
+</div>
+
+<style>
+  .entry-head {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 24px;
+  }
+
+  strong {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .dates,
+  .detail {
+    font-size: 14px;
+    color: var(--secondary);
+  }
+
+  .dates {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .detail {
+    margin-top: 2px;
+  }
+</style>

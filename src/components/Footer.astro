@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { SITE } from '../config';
+import { SITE } from '../site';
 ---
 <footer class="footer">
   <span>&copy; {new Date().getFullYear()} <a href="/">{SITE.title}</a></span>
@@ -46,3 +46,48 @@ import { SITE } from '../config';
     localStorage.setItem('pref-theme', next);
   });
 </script>
+
+<style>
+  .footer {
+    max-width: calc(var(--main-width) + var(--gap) * 2);
+    margin: auto;
+    padding: calc((var(--footer-height) - var(--gap)) / 2) var(--gap);
+    font-size: 14px;
+    line-height: 24px;
+    text-align: center;
+    color: var(--secondary);
+  }
+
+  .footer a {
+    color: var(--secondary);
+  }
+
+  .footer a:hover {
+    color: var(--primary);
+  }
+
+  .top-link {
+    visibility: hidden;
+    position: fixed;
+    bottom: 60px;
+    right: 30px;
+    z-index: 99;
+    width: 42px;
+    height: 42px;
+    padding: 12px;
+    border-radius: 64px;
+    color: var(--secondary);
+    background: var(--tertiary);
+    transition: visibility 0.5s, opacity 0.8s linear;
+  }
+
+  .top-link:hover {
+    color: var(--primary);
+  }
+
+  @media (max-width: 900px) {
+    .top-link {
+      transform: translateY(-5rem);
+    }
+  }
+</style>

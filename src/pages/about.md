@@ -1,11 +1,8 @@
 ---
+layout: ../layouts/PageLayout.astro
 title: Hi
-disableShare: true
-summary: 
-draft: false
-hidemeta: true
-ShowBreadCrumbs: false
 ---
+
 
 I'm Vishruth.
 

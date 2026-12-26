@@ -1,6 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="404 Page not found" path="/404.html" bodyClass="list">
+<BaseLayout title="404 Page not found" path="/404.html">
   <div class="not-found">404</div>
 </BaseLayout>
+
+<style>
+  .not-found {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 160px;
+    font-weight: 300;
+    color: var(--secondary);
+  }
+</style>

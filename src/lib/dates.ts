@@ -45,3 +45,10 @@ export const shortDate = (date: string) => {
 
 /** 2024 */
 export const year = (date: string) => parts(date).y;
+
+/** "2025-06" -> "Jun 2025"; "present" -> "Present" (for CV entries) */
+export const monthYear = (value: string) => {
+  if (value === 'present') return 'Present';
+  const [y, m] = value.split('-').map(Number);
+  return `${MONTHS[m - 1].slice(0, 3)} ${y}`;
+};

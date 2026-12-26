@@ -9,10 +9,37 @@ interface Props {
 }
 const { title, crumbs, rss } = Astro.props;
 ---
-<header class="page-header">
+<header>
   {crumbs && <Breadcrumbs crumbs={crumbs} />}
-  <h1>
+  <h1 class="page-title">
     {title}
     {rss && <a href={rss} title="RSS" aria-label="RSS"><Icon name="rss" /></a>}
   </h1>
 </header>
+
+<style>
+  header {
+    margin-bottom: 40px;
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  a {
+    display: inline-flex;
+    color: var(--secondary);
+    transition: color 0.15s;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  a :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+</style>

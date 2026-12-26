@@ -3,19 +3,19 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PostMeta from '../../components/PostMeta.astro';
+import PostNav from '../../components/PostNav.astro';
 import { getPosts, getStats, tagSlug, tagLabel, absolute } from '../../lib/posts';
-import { SITE } from '../../config';
+import { SITE } from '../../site';
 
 export async function getStaticPaths() {
   const posts = await getPosts(); // newest first
   return posts.map((post, i) => ({
     params: { slug: post.id },
-    // As in PaperMod: "Prev" is the newer post, "Next" the older one.
-    props: { post, prev: posts[i - 1], next: posts[i + 1] },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
   }));
 }
 
-const { post, prev, next } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
 const stats = await getStats(post);
 const { title, date, tags, cover } = post.data;
@@ -60,7 +60,7 @@ const jsonLd = [
   article={{ publishedTime: date, section: 'posts', tags: tags.map(tagLabel), image: cover?.image }}
   jsonLd={jsonLd}
 >
-  <article class="post-single">
+  <article>
     {cover && (
       <figure class="entry-cover">
         <img loading="eager" src={cover.image} alt={cover.alt ?? ''}>
@@ -68,7 +68,7 @@ const jsonLd = [
     )}
     <header class="post-header">
       <Breadcrumbs crumbs={[{ name: 'Home', url: '/' }, { name: 'Posts', url: '/posts/' }]} />
-      <h1 class="post-title entry-hint-parent">{title}</h1>
+      <h1 class="page-title">{title}</h1>
       <div class="post-meta">
         <PostMeta date={date} readingTime={stats.readingTime} wordCount={stats.wordCount} />
       </div>
@@ -80,22 +80,84 @@ const jsonLd = [
       <ul class="post-tags">
         {tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}/`}>{tagLabel(tag)}</a></li>)}
       </ul>
-      {(prev || next) && (
-        <nav class="post-nav" aria-label="More posts">
-          {prev && (
-            <a class="post-nav-newer" href={`/posts/${prev.id}/`} rel="prev">
-              <span class="post-nav-label">← Newer</span>
-              <span class="post-nav-title">{prev.data.title}</span>
-            </a>
-          )}
-          {next && (
-            <a class="post-nav-older" href={`/posts/${next.id}/`} rel="next">
-              <span class="post-nav-label">Older →</span>
-              <span class="post-nav-title">{next.data.title}</span>
-            </a>
-          )}
-        </nav>
-      )}
+      <PostNav newer={newer} older={older} />
     </footer>
   </article>
 </BaseLayout>
+
+<style>
+  /* Full-bleed cover that fades into the page. */
+  .entry-cover {
+    position: relative;
+    width: 100dvw;
+    max-height: 420px;
+    margin-left: calc(50% - 50dvw);
+    margin-top: calc(var(--gap) * -2);
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .entry-cover img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+
+  .entry-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 45%, var(--theme));
+    pointer-events: none;
+  }
+
+  .post-header {
+    margin-bottom: 40px;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-footer {
+    margin-top: 56px;
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+    list-style: none;
+  }
+
+  .post-tags a {
+    display: block;
+    padding: 0 14px;
+    font-size: 14px;
+    line-height: 30px;
+    color: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+
+  .post-tags a:hover {
+    color: var(--primary);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    .entry-cover,
+    .entry-cover img {
+      height: 260px;
+      max-height: 260px;
+    }
+  }
+</style>

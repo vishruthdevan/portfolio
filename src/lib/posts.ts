@@ -16,7 +16,7 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 /** Word count, reading time and summary computed by src/plugins/remark-post-stats.mjs. */
-export async function getStats(entry: CollectionEntry<'posts' | 'pages'>): Promise<PostStats> {
+export async function getStats(entry: CollectionEntry<'posts'>): Promise<PostStats> {
   const { remarkPluginFrontmatter } = await render(entry);
   return remarkPluginFrontmatter as PostStats;
 }

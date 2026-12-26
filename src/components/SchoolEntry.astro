@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import EntryHead from './EntryHead.astro';
+import type { School } from '../lib/cv';
+
+interface Props {
+  school: School;
+}
+const { school } = Astro.props;
+const { qualification, start, end, courses } = school.data;
+const { Content } = await render(school);
+const hasNotes = Boolean(school.body?.trim());
+---
+<EntryHead title={qualification} dates={`${start} – ${end}`} />
+{hasNotes && (
+  <div class="post-content">
+    <Content />
+  </div>
+)}
+{courses.length > 0 && (
+  <div class="courses">
+    <span class="label">Courses</span>
+    <ul>
+      {courses.map((course) => <li>{course}</li>)}
+    </ul>
+  </div>
+)}
+
+<style>
+  .post-content {
+    margin-top: 10px;
+  }
+
+  .courses {
+    margin-top: 14px;
+  }
+
+  .label {
+    display: block;
+    line-height: 1.65;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--secondary);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 28px;
+    list-style: none;
+  }
+
+  li {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--content);
+  }
+
+  @media (max-width: 600px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
