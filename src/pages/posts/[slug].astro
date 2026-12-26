@@ -1,0 +1,99 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PostMeta from '../../components/PostMeta.astro';
+import { getPosts, getStats, tagSlug, tagTitle, absolute } from '../../lib/posts';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  const posts = await getPosts(); // newest first
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    // As in PaperMod: "Prev" is the newer post, "Next" the older one.
+    props: { post, prev: posts[i - 1], next: posts[i + 1] },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content } = await render(post);
+const stats = await getStats(post);
+const { title, date, tags, cover } = post.data;
+const path = `/posts/${post.id}/`;
+const description = post.data.description || post.data.summary || stats.autoSummary;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Posts', item: absolute('/posts/') },
+      { '@type': 'ListItem', position: 2, name: title, item: absolute(path) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    name: title,
+    description,
+    keywords: tags,
+    wordCount: String(stats.wordCount),
+    inLanguage: 'en',
+    ...(cover ? { image: absolute(cover.image) } : {}),
+    datePublished: date,
+    dateModified: date,
+    author: { '@type': 'Person', name: SITE.author },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': absolute(path) },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.title,
+      logo: { '@type': 'ImageObject', url: absolute('/favicon.ico') },
+    },
+  },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  article={{ publishedTime: date, section: 'posts', tags: tags.map(tagTitle), image: cover?.image }}
+  jsonLd={jsonLd}
+>
+  <article class="post-single">
+    {cover && (
+      <figure class="entry-cover">
+        <img loading="eager" src={cover.image} alt={cover.alt ?? ''}>
+      </figure>
+    )}
+    <header class="post-header">
+      <Breadcrumbs crumbs={[{ name: 'Home', url: '/' }, { name: 'Posts', url: '/posts/' }]} />
+      <h1 class="post-title entry-hint-parent">{title}</h1>
+      <div class="post-meta">
+        <PostMeta date={date} readingTime={stats.readingTime} wordCount={stats.wordCount} />
+      </div>
+    </header>
+    <div class="post-content">
+      <Content />
+    </div>
+    <footer class="post-footer">
+      <ul class="post-tags">
+        {tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}/`}>{tagTitle(tag)}</a></li>)}
+      </ul>
+      {(prev || next) && (
+        <nav class="paginav">
+          {prev && (
+            <a class="prev" href={`/posts/${prev.id}/`}>
+              <span class="title">« Prev</span><br><span>{prev.data.title}</span>
+            </a>
+          )}
+          {next && (
+            <a class="next" href={`/posts/${next.id}/`}>
+              <span class="title">Next »</span><br><span>{next.data.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </footer>
+  </article>
+</BaseLayout>

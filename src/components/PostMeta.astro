@@ -1,0 +1,11 @@
+---
+import { dateTitle, formatDate } from '../lib/dates';
+
+interface Props {
+  date: string;
+  readingTime: number;
+  wordCount: number;
+}
+const { date, readingTime, wordCount } = Astro.props;
+---
+<span title={dateTitle(date)}>{formatDate(date)}</span>&nbsp;·&nbsp;<span>{readingTime} min</span>&nbsp;·&nbsp;<span>{wordCount} words</span>

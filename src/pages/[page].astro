@@ -1,0 +1,40 @@
+---
+// Standalone pages: /about/, /education/, /experience/ (src/content/pages).
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getStats } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', ({ data }) => !data.draft);
+  return pages.map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const stats = await getStats(page);
+const path = `/${page.id}/`;
+const description = page.data.description || stats.autoSummary;
+---
+<BaseLayout
+  title={page.data.title}
+  description={description}
+  path={path}
+  article={{}}
+  jsonLd={[{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ '@type': 'ListItem', position: 1, name: page.data.title, item: new URL(path, Astro.site).href }],
+  }]}
+>
+  <article class="post-single">
+    <header class="post-header">
+      <h1 class="post-title entry-hint-parent">{page.data.title}</h1>
+    </header>
+    <div class="post-content">
+      <Content />
+    </div>
+    <footer class="post-footer">
+      <ul class="post-tags"></ul>
+    </footer>
+  </article>
+</BaseLayout>

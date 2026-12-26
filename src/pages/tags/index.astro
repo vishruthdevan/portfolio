@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListHeader from '../../components/ListHeader.astro';
+import { getTags } from '../../lib/posts';
+
+const tags = [...(await getTags()).entries()].sort(([a], [b]) => a.localeCompare(b));
+---
+<BaseLayout title="Tags" path="/tags/" bodyClass="list">
+  <ListHeader title="Tags" />
+  <ul class="terms-tags">
+    {tags.map(([slug, { name, posts }]) => (
+      <li><a href={`/tags/${slug}/`}>{name} <sup><strong><sup>{posts.length}</sup></strong></sup></a></li>
+    ))}
+  </ul>
+</BaseLayout>

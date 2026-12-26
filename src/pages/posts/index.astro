@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListHeader from '../../components/ListHeader.astro';
+import PostEntry from '../../components/PostEntry.astro';
+import { getPosts } from '../../lib/posts';
+import { SITE } from '../../config';
+
+const posts = await getPosts();
+---
+<BaseLayout
+  title="Posts"
+  description={`Posts - ${SITE.title}`}
+  path="/posts/"
+  bodyClass="list"
+  rss="/posts/index.xml"
+  jsonLd={[{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Posts', item: `${SITE.url}/posts/` }],
+  }]}
+>
+  <ListHeader title="Posts" crumbs={[{ name: 'Home', url: '/' }]} rss="/posts/index.xml" />
+  {posts.map((post) => <PostEntry post={post} />)}
+</BaseLayout>

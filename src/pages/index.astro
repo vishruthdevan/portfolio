@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { PROFILE, SITE, SOCIALS } from '../config';
+
+const titleCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.title,
+  url: `${SITE.url}/`,
+  description: SITE.description,
+  logo: `${SITE.url}/favicon.ico`,
+  sameAs: SOCIALS.map((s) => s.url),
+};
+---
+<BaseLayout path="/" bodyClass="list" rss="/index.xml" jsonLd={[organization]}>
+  <div class="profile">
+    <div class="profile_inner">
+      <img
+        draggable="false"
+        src={PROFILE.image}
+        alt={PROFILE.imageTitle}
+        title={PROFILE.imageTitle}
+        height={PROFILE.imageSize}
+        width={PROFILE.imageSize}
+      >
+      <h1>{PROFILE.title}</h1>
+      <span>{PROFILE.subtitle}</span>
+      <div class="social-icons">
+        {SOCIALS.map(({ name, url }) => (
+          <a href={url} target="_blank" rel="noopener noreferrer me" title={titleCase(name)}>
+            <Icon name={name} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

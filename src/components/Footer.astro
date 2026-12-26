@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../config';
+---
+<footer class="footer">
+  <span>&copy; {new Date().getFullYear()} <a href="/">{SITE.title}</a></span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+  <Icon name="top" />
+</a>
+
+<script is:inline>
+  // Remember the horizontal scroll of the menu on narrow screens.
+  const menu = document.getElementById('menu');
+  if (menu) {
+    menu.scrollLeft = localStorage.getItem('menu-scroll-position');
+    menu.onscroll = () => localStorage.setItem('menu-scroll-position', menu.scrollLeft);
+  }
+
+  // Smooth-scroll in-page links.
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const id = this.getAttribute('href').substring(1);
+      const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView(reduce ? undefined : { behavior: 'smooth' });
+      if (id === 'top') history.replaceState(null, null, ' ');
+      else history.pushState(null, null, `#${id}`);
+    });
+  });
+
+  // Show the go-to-top button after scrolling down.
+  const topLink = document.getElementById('top-link');
+  window.onscroll = () => {
+    const show = document.body.scrollTop > 800 || document.documentElement.scrollTop > 800;
+    topLink.style.visibility = show ? 'visible' : 'hidden';
+    topLink.style.opacity = show ? '1' : '0';
+  };
+
+  // Light/dark toggle.
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    html.dataset.theme = next;
+    localStorage.setItem('pref-theme', next);
+  });
+</script>

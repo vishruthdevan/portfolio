@@ -1,0 +1,9 @@
+---
+interface Props {
+  crumbs: { name: string; url: string }[];
+}
+const { crumbs } = Astro.props;
+---
+<div class="breadcrumbs">
+  {crumbs.map((crumb, i) => <>{i > 0 && <>&nbsp;»&nbsp;</>}<a href={crumb.url}>{crumb.name}</a></>)}
+</div>
