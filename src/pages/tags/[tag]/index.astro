@@ -14,10 +14,6 @@ const { tag } = Astro.params;
 const rss = `/tags/${tag}/index.xml`;
 ---
 <BaseLayout title={tagLabel(name)} path={`/tags/${tag}/`} rss={rss}>
-  <ListHeader
-    title={tagLabel(name)}
-    crumbs={[{ name: 'Home', url: '/' }, { name: 'Tags', url: '/tags/' }]}
-    rss={rss}
-  />
+  <ListHeader title={tagLabel(name)} rss={rss} />
   <PostList posts={posts} />
 </BaseLayout>

@@ -18,6 +18,6 @@ const posts = await getPosts();
     itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Posts', item: `${SITE.url}/posts/` }],
   }]}
 >
-  <ListHeader title="Posts" crumbs={[{ name: 'Home', url: '/' }]} rss="/posts/index.xml" />
+  <ListHeader title="Posts" rss="/posts/index.xml" />
   <PostList posts={posts} />
 </BaseLayout>

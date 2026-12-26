@@ -1,16 +1,13 @@
 ---
-import Breadcrumbs from './Breadcrumbs.astro';
 import Icon from './Icon.astro';
 
 interface Props {
   title: string;
-  crumbs?: { name: string; url: string }[];
   rss?: string;
 }
-const { title, crumbs, rss } = Astro.props;
+const { title, rss } = Astro.props;
 ---
 <header>
-  {crumbs && <Breadcrumbs crumbs={crumbs} />}
   <h1 class="page-title">
     {title}
     {rss && <a href={rss} title="RSS" aria-label="RSS"><Icon name="rss" /></a>}

@@ -3,6 +3,8 @@ import Icon from './Icon.astro';
 import { MENU, SITE } from '../site';
 
 const current = Astro.url.pathname;
+// Poems and tag pages live under "posts" in the menu.
+const section = current.startsWith('/tags/') ? '/posts/' : current.replace(/^(\/[^/]+\/).*$/, '$1');
 ---
 <header class="header">
   <nav class="nav">
@@ -21,7 +23,7 @@ const current = Astro.url.pathname;
         return (
           <li>
             <a href={url} title={name}>
-              <span class={current === url ? 'active' : undefined}>{name}</span>
+              <span class={section === url ? 'active' : undefined}>{name}</span>
               {external && <>&nbsp;<Icon name="external" /></>}
             </a>
           </li>

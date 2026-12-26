@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PostMeta from '../../components/PostMeta.astro';
 import PostNav from '../../components/PostNav.astro';
 import { getPosts, getStats, tagSlug, tagLabel, absolute } from '../../lib/posts';
@@ -67,7 +66,6 @@ const jsonLd = [
       </figure>
     )}
     <header class="post-header">
-      <Breadcrumbs crumbs={[{ name: 'Home', url: '/' }, { name: 'Posts', url: '/posts/' }]} />
       <h1 class="page-title">{title}</h1>
       <div class="post-meta">
         <PostMeta date={date} readingTime={stats.readingTime} wordCount={stats.wordCount} />
