@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ListHeader from '../../../components/ListHeader.astro';
+import PostList from '../../../components/PostList.astro';
+import { getTags, tagLabel } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const tags = await getTags();
+  return [...tags].map(([slug, { name, posts }]) => ({ params: { tag: slug }, props: { name, posts } }));
+}
+
+const { name, posts } = Astro.props;
+const { tag } = Astro.params;
+const rss = `/tags/${tag}/index.xml`;
+---
+<BaseLayout title={tagLabel(name)} path={`/tags/${tag}/`} rss={rss}>
+  <ListHeader title={tagLabel(name)} rss={rss} />
+  <PostList posts={posts} />
+</BaseLayout>

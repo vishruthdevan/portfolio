@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import EntryHead from './EntryHead.astro';
+import { monthYear } from '../lib/dates';
+import type { Role } from '../lib/cv';
+
+interface Props {
+  role: Role;
+}
+const { role } = Astro.props;
+const { title, start, end, location } = role.data;
+const { Content } = await render(role);
+---
+<div class="role">
+  <EntryHead title={title} dates={`${monthYear(start)} – ${monthYear(end)}`} detail={location} />
+  <div class="post-content">
+    <Content />
+  </div>
+</div>
+
+<style>
+  .role + .role {
+    margin-top: 30px;
+  }
+
+  .post-content {
+    margin-top: 10px;
+  }
+</style>

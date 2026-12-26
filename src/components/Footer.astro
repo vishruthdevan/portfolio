@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../site';
+---
+<footer class="footer">
+  <span>&copy; {new Date().getFullYear()} <a href="/">{SITE.title}</a></span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+  <Icon name="top" />
+</a>
+
+<script is:inline>
+  // Remember the horizontal scroll of the menu on narrow screens.
+  const menu = document.getElementById('menu');
+  if (menu) {
+    menu.scrollLeft = localStorage.getItem('menu-scroll-position');
+    menu.onscroll = () => localStorage.setItem('menu-scroll-position', menu.scrollLeft);
+  }
+
+  // Smooth-scroll in-page links.
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const id = this.getAttribute('href').substring(1);
+      const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView(reduce ? undefined : { behavior: 'smooth' });
+      if (id === 'top') history.replaceState(null, null, ' ');
+      else history.pushState(null, null, `#${id}`);
+    });
+  });
+
+  // Show the go-to-top button after scrolling down.
+  const topLink = document.getElementById('top-link');
+  window.onscroll = () => {
+    const show = document.body.scrollTop > 800 || document.documentElement.scrollTop > 800;
+    topLink.style.visibility = show ? 'visible' : 'hidden';
+    topLink.style.opacity = show ? '1' : '0';
+  };
+
+  // Light/dark toggle.
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    html.dataset.theme = next;
+    localStorage.setItem('pref-theme', next);
+  });
+</script>
+
+<style>
+  .footer {
+    max-width: calc(var(--main-width) + var(--gap) * 2);
+    margin: auto;
+    padding: calc((var(--footer-height) - var(--gap)) / 2) var(--gap);
+    font-size: 14px;
+    line-height: 24px;
+    text-align: center;
+    color: var(--secondary);
+  }
+
+  .footer a {
+    color: var(--secondary);
+  }
+
+  .footer a:hover {
+    color: var(--primary);
+  }
+
+  .top-link {
+    visibility: hidden;
+    position: fixed;
+    bottom: 60px;
+    right: 30px;
+    z-index: 99;
+    width: 42px;
+    height: 42px;
+    padding: 12px;
+    border-radius: 64px;
+    color: var(--secondary);
+    background: var(--tertiary);
+    transition: visibility 0.5s, opacity 0.8s linear;
+  }
+
+  .top-link:hover {
+    color: var(--primary);
+  }
+
+  @media (max-width: 900px) {
+    .top-link {
+      transform: translateY(-5rem);
+    }
+  }
+</style>

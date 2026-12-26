@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListHeader from '../../components/ListHeader.astro';
+import { getTags } from '../../lib/posts';
+
+const tags = [...(await getTags()).entries()].sort(([a], [b]) => a.localeCompare(b));
+---
+<BaseLayout title="Tags" path="/tags/">
+  <ListHeader title="Tags" />
+  <ul class="terms-tags">
+    {tags.map(([slug, { name, posts }]) => (
+      <li><a href={`/tags/${slug}/`}>{name} <sup><strong><sup>{posts.length}</sup></strong></sup></a></li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  .terms-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+  }
+
+  li {
+    font-weight: 500;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 14px;
+    font-size: 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+
+  a:hover {
+    border-color: var(--accent);
+  }
+
+  sup,
+  strong {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--secondary);
+    vertical-align: baseline;
+  }
+</style>

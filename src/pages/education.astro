@@ -1,0 +1,18 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import CvSection from '../components/CvSection.astro';
+import SchoolEntry from '../components/SchoolEntry.astro';
+import { getEducation } from '../lib/cv';
+import { SITE } from '../site';
+
+const schools = await getEducation();
+const [latest, ...earlier] = schools.map((s) => s.data);
+const description = `${SITE.author}'s education: ${latest.qualification} at ${latest.school}, and earlier at ${earlier.map((s) => s.school).join(', ')}.`;
+---
+<PageLayout title="Education" description={description}>
+  {schools.map((school) => (
+    <CvSection heading={`${school.data.school}, ${school.data.location}`}>
+      <SchoolEntry school={school} />
+    </CvSection>
+  ))}
+</PageLayout>

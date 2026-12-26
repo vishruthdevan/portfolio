@@ -1,0 +1,263 @@
+/*
+  Global styles: design tokens, a small reset, base typography and the styles for
+  rendered Markdown (.post-content). Everything else lives in each component's
+  scoped <style> block.
+
+  Minimal: one family for the interface (Urbanist), one for the poems (Newsreader),
+  one quiet accent (harbour teal, taken from the poem cover illustrations).
+  Started from the Hugo PaperMod theme (MIT, (c) 2020 nanxiaobei and adityatelange,
+  (c) 2021-2026 adityatelange).
+*/
+
+/* ---------- Tokens ---------- */
+
+:root {
+  --font-ui: "Urbanist", system-ui, sans-serif;
+  --font-poem: "Newsreader", Georgia, serif;
+
+  --gap: 24px;
+  --nav-width: 1024px;
+  --main-width: 680px;
+  --header-height: 60px;
+  --footer-height: 60px;
+  --radius: 10px;
+
+  /* light */
+  --theme: #ffffff;
+  --entry: #f6f8f9;
+  --primary: #1b2228;
+  --content: #262e35;
+  --secondary: #66727c;
+  --tertiary: #c9d0d5;
+  --border: #e7eaec;
+  --accent: #2c6569;
+}
+
+:root[data-theme="dark"] {
+  --theme: #03080c;
+  --entry: #0a1218;
+  --primary: #e3e8ec;
+  --content: #cfd7de;
+  --secondary: #8a97a2;
+  --tertiary: #3a4752;
+  --border: #18232c;
+  --accent: #79aeb2;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gap: 14px;
+  }
+}
+
+/* ---------- Reset and base ---------- */
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-y: scroll;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1.6;
+  word-break: break-word;
+  color: var(--primary);
+  background: var(--theme);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+p,
+figure,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+}
+
+a,
+button {
+  color: var(--primary);
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Theme toggle shows the icon for the theme you'd switch to. */
+[data-theme="dark"] #moon,
+[data-theme="light"] #sun {
+  display: none;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  background: var(--theme);
+}
+
+::-webkit-scrollbar-track {
+  background: none;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tertiary);
+  border: 5px solid var(--theme);
+  border-radius: var(--radius);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 19px;
+    height: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Shared page title ---------- */
+
+.page-title {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 34px;
+  }
+}
+
+/* ---------- Rendered Markdown ---------- */
+
+.post-content {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--content);
+}
+
+.post-content p,
+.post-content ul,
+.post-content ol {
+  margin-bottom: 20px;
+}
+
+.post-content > :last-child {
+  margin-bottom: 0;
+}
+
+.post-content a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+}
+
+.post-content a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.post-content h2 {
+  margin: 40px 0 16px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.post-content h3 {
+  margin: 28px 0 12px;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+/* Bullets: a short teal dash instead of a dot. */
+.post-content ul {
+  list-style: none;
+}
+
+.post-content ul li {
+  position: relative;
+  margin-top: 8px;
+  padding-inline-start: 22px;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.post-content ul li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.8em;
+  width: 8px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.post-content ol {
+  padding-inline-start: 22px;
+}
+
+/* Poems: book serif, generous leading, stanzas clearly separated. */
+.post-content.poem {
+  font-family: var(--font-poem);
+  font-size: 18px;
+  line-height: 1.7;
+  font-optical-sizing: auto;
+}
+
+.post-content.poem p {
+  margin-bottom: 1.6em;
+}
+

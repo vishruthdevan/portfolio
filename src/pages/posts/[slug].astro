@@ -1,0 +1,161 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostMeta from '../../components/PostMeta.astro';
+import PostNav from '../../components/PostNav.astro';
+import { getPosts, getStats, tagSlug, tagLabel, absolute } from '../../lib/posts';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts(); // newest first
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const stats = await getStats(post);
+const { title, date, tags, cover } = post.data;
+const path = `/posts/${post.id}/`;
+const description = post.data.description || post.data.summary || stats.autoSummary;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Posts', item: absolute('/posts/') },
+      { '@type': 'ListItem', position: 2, name: title, item: absolute(path) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    name: title,
+    description,
+    keywords: tags,
+    wordCount: String(stats.wordCount),
+    inLanguage: 'en',
+    ...(cover ? { image: absolute(cover.image) } : {}),
+    datePublished: date,
+    dateModified: date,
+    author: { '@type': 'Person', name: SITE.author },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': absolute(path) },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.title,
+      logo: { '@type': 'ImageObject', url: absolute('/favicon.ico') },
+    },
+  },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  article={{ publishedTime: date, section: 'posts', tags: tags.map(tagLabel), image: cover?.image }}
+  jsonLd={jsonLd}
+>
+  <article>
+    {cover && (
+      <figure class="entry-cover">
+        <img loading="eager" src={cover.image} alt={cover.alt ?? ''}>
+      </figure>
+    )}
+    <header class="post-header">
+      <h1 class="page-title">{title}</h1>
+      <div class="post-meta">
+        <PostMeta date={date} readingTime={stats.readingTime} wordCount={stats.wordCount} />
+      </div>
+    </header>
+    <div class="post-content poem">
+      <Content />
+    </div>
+    <footer class="post-footer">
+      <ul class="post-tags">
+        {tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}/`}>{tagLabel(tag)}</a></li>)}
+      </ul>
+      <PostNav newer={newer} older={older} />
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  /* Full-bleed cover that fades into the page. */
+  .entry-cover {
+    position: relative;
+    width: 100dvw;
+    max-height: 420px;
+    margin-left: calc(50% - 50dvw);
+    margin-top: calc(var(--gap) * -2);
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .entry-cover img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+
+  .entry-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 45%, var(--theme));
+    pointer-events: none;
+  }
+
+  .post-header {
+    margin-bottom: 40px;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-footer {
+    margin-top: 56px;
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+    list-style: none;
+  }
+
+  .post-tags a {
+    display: block;
+    padding: 0 14px;
+    font-size: 14px;
+    line-height: 30px;
+    color: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+
+  .post-tags a:hover {
+    color: var(--primary);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    .entry-cover,
+    .entry-cover img {
+      height: 260px;
+      max-height: 260px;
+    }
+  }
+</style>

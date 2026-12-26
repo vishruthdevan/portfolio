@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { PROFILE, SITE, SOCIALS } from '../site';
+
+const titleCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.title,
+  url: `${SITE.url}/`,
+  description: SITE.description,
+  logo: `${SITE.url}/favicon.ico`,
+  sameAs: SOCIALS.map((s) => s.url),
+};
+---
+<BaseLayout path="/" rss="/index.xml" jsonLd={[organization]}>
+  <div class="profile">
+    <div class="profile_inner">
+      <img
+        draggable="false"
+        src={PROFILE.image}
+        alt={PROFILE.imageTitle}
+        title={PROFILE.imageTitle}
+        height={PROFILE.imageSize}
+        width={PROFILE.imageSize}
+      >
+      <h1>{PROFILE.title}</h1>
+      <span>{PROFILE.subtitle}</span>
+      <div class="social-icons">
+        {SOCIALS.map(({ name, url }) => (
+          <a href={url} target="_blank" rel="noopener noreferrer me" title={titleCase(name)}>
+            <Icon name={name} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - var(--header-height) - var(--footer-height) - var(--gap) * 2);
+    text-align: center;
+  }
+
+  .profile_inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  img {
+    margin-bottom: 18px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px var(--theme), 0 0 0 7px var(--border);
+  }
+
+  h1 {
+    font-weight: 300;
+    font-size: 2.75rem;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+  }
+
+  .profile_inner > span {
+    font-size: 18px;
+    color: var(--secondary);
+  }
+
+  .social-icons {
+    margin-top: 14px;
+  }
+
+  .social-icons a {
+    display: inline-flex;
+    padding: 10px;
+    color: var(--secondary);
+    transition: color 0.15s;
+  }
+
+  .social-icons a:hover {
+    color: var(--accent);
+  }
+
+  .social-icons :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 768px) {
+    img {
+      transform: scale(0.85);
+    }
+  }
+</style>

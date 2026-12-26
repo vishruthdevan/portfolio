@@ -1,0 +1,94 @@
+---
+// The posts index: grouped by year, title on the left, date on the right.
+import { dateTitle, shortDate, year } from '../lib/dates';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[]; // newest first
+}
+const { posts } = Astro.props;
+
+const years: { year: number; posts: Post[] }[] = [];
+for (const post of posts) {
+  const y = year(post.data.date);
+  if (years.at(-1)?.year !== y) years.push({ year: y, posts: [] });
+  years.at(-1)!.posts.push(post);
+}
+---
+<div class="post-index">
+  {years.map((group) => (
+    <section class="post-year" aria-label={String(group.year)}>
+      <h2 class="post-year-label">{group.year}</h2>
+      <ul>
+        {group.posts.map((post) => (
+          <li>
+            <a href={`/posts/${post.id}/`}>
+              <span class="post-index-title">{post.data.title}</span>
+              <time datetime={post.data.date} title={dateTitle(post.data.date)}>{shortDate(post.data.date)}</time>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .post-year {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    align-items: baseline;
+    padding: 22px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .post-year:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .post-year-label {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ul {
+    display: grid;
+    gap: 2px;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 6px 0;
+  }
+
+  .post-index-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary);
+    transition: color 0.15s;
+  }
+
+  a:hover .post-index-title {
+    color: var(--accent);
+  }
+
+  time {
+    flex-shrink: 0;
+    font-size: 14px;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 600px) {
+    .post-year {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+</style>
