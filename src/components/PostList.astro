@@ -1,0 +1,34 @@
+---
+// The posts index: grouped by year, title on the left, date on the right.
+import { dateTitle, shortDate, year } from '../lib/dates';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[]; // newest first
+}
+const { posts } = Astro.props;
+
+const years: { year: number; posts: Post[] }[] = [];
+for (const post of posts) {
+  const y = year(post.data.date);
+  if (years.at(-1)?.year !== y) years.push({ year: y, posts: [] });
+  years.at(-1)!.posts.push(post);
+}
+---
+<div class="post-index">
+  {years.map((group) => (
+    <section class="post-year" aria-label={String(group.year)}>
+      <h2 class="post-year-label">{group.year}</h2>
+      <ul>
+        {group.posts.map((post) => (
+          <li>
+            <a href={`/posts/${post.id}/`}>
+              <span class="post-index-title">{post.data.title}</span>
+              <time datetime={post.data.date} title={dateTitle(post.data.date)}>{shortDate(post.data.date)}</time>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

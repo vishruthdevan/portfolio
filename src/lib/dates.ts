@@ -36,3 +36,12 @@ export const rfc822 = (date: string) => {
 };
 
 export const timestamp = (date: string) => new Date(date).getTime();
+
+/** "Nov 28" (month and day, for the year-grouped post list) */
+export const shortDate = (date: string) => {
+  const p = parts(date);
+  return `${MONTHS[p.mo - 1].slice(0, 3)} ${p.d}`;
+};
+
+/** 2024 */
+export const year = (date: string) => parts(date).y;

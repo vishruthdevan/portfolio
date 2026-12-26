@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ListHeader from '../../../components/ListHeader.astro';
-import PostEntry from '../../../components/PostEntry.astro';
-import { getTags, tagTitle } from '../../../lib/posts';
+import PostList from '../../../components/PostList.astro';
+import { getTags, tagLabel } from '../../../lib/posts';
 
 export async function getStaticPaths() {
   const tags = await getTags();
@@ -13,11 +13,11 @@ const { name, posts } = Astro.props;
 const { tag } = Astro.params;
 const rss = `/tags/${tag}/index.xml`;
 ---
-<BaseLayout title={tagTitle(name)} path={`/tags/${tag}/`} bodyClass="list" rss={rss}>
+<BaseLayout title={tagLabel(name)} path={`/tags/${tag}/`} bodyClass="list" rss={rss}>
   <ListHeader
-    title={tagTitle(name)}
+    title={tagLabel(name)}
     crumbs={[{ name: 'Home', url: '/' }, { name: 'Tags', url: '/tags/' }]}
     rss={rss}
   />
-  {posts.map((post) => <PostEntry post={post} tagEntry />)}
+  <PostList posts={posts} />
 </BaseLayout>

@@ -1,5 +1,5 @@
 import type { APIContext } from 'astro';
-import { getTags, tagTitle, type Post } from '../../../lib/posts';
+import { getTags, tagLabel, type Post } from '../../../lib/posts';
 import { rssResponse } from '../../../lib/rss';
 
 export async function getStaticPaths() {
@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 
 export function GET({ params, props }: APIContext<{ name: string; posts: Post[] }>) {
   return rssResponse({
-    section: tagTitle(props.name),
+    section: tagLabel(props.name),
     path: `/tags/${params.tag}/`,
     posts: props.posts,
   });

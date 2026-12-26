@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PostMeta from '../../components/PostMeta.astro';
-import { getPosts, getStats, tagSlug, tagTitle, absolute } from '../../lib/posts';
+import { getPosts, getStats, tagSlug, tagLabel, absolute } from '../../lib/posts';
 import { SITE } from '../../config';
 
 export async function getStaticPaths() {
@@ -57,7 +57,7 @@ const jsonLd = [
   title={title}
   description={description}
   path={path}
-  article={{ publishedTime: date, section: 'posts', tags: tags.map(tagTitle), image: cover?.image }}
+  article={{ publishedTime: date, section: 'posts', tags: tags.map(tagLabel), image: cover?.image }}
   jsonLd={jsonLd}
 >
   <article class="post-single">
@@ -73,23 +73,25 @@ const jsonLd = [
         <PostMeta date={date} readingTime={stats.readingTime} wordCount={stats.wordCount} />
       </div>
     </header>
-    <div class="post-content">
+    <div class="post-content poem">
       <Content />
     </div>
     <footer class="post-footer">
       <ul class="post-tags">
-        {tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}/`}>{tagTitle(tag)}</a></li>)}
+        {tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}/`}>{tagLabel(tag)}</a></li>)}
       </ul>
       {(prev || next) && (
-        <nav class="paginav">
+        <nav class="post-nav" aria-label="More posts">
           {prev && (
-            <a class="prev" href={`/posts/${prev.id}/`}>
-              <span class="title">« Prev</span><br><span>{prev.data.title}</span>
+            <a class="post-nav-newer" href={`/posts/${prev.id}/`} rel="prev">
+              <span class="post-nav-label">← Newer</span>
+              <span class="post-nav-title">{prev.data.title}</span>
             </a>
           )}
           {next && (
-            <a class="next" href={`/posts/${next.id}/`}>
-              <span class="title">Next »</span><br><span>{next.data.title}</span>
+            <a class="post-nav-older" href={`/posts/${next.id}/`} rel="next">
+              <span class="post-nav-label">Older →</span>
+              <span class="post-nav-title">{next.data.title}</span>
             </a>
           )}
         </nav>

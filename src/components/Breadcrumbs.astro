@@ -4,6 +4,6 @@ interface Props {
 }
 const { crumbs } = Astro.props;
 ---
-<div class="breadcrumbs">
-  {crumbs.map((crumb, i) => <>{i > 0 && <>&nbsp;»&nbsp;</>}<a href={crumb.url}>{crumb.name}</a></>)}
-</div>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  {crumbs.map((crumb, i) => <>{i > 0 && <span class="breadcrumbs-sep" aria-hidden="true">/</span>}<a href={crumb.url}>{crumb.name}</a></>)}
+</nav>

@@ -1,34 +1,599 @@
+/*
+  Site design, layered over the vendored PaperMod base (papermod.css).
+  Minimal: one family for the interface (Urbanist), one for the poems (Newsreader),
+  one quiet accent (harbour teal, taken from the poem cover illustrations).
+*/
+
+/* ---------- Tokens ---------- */
+
+:root {
+  --font-ui: "Urbanist", system-ui, sans-serif;
+  --font-poem: "Newsreader", Georgia, serif;
+
+  --main-width: 680px;
+  --radius: 10px;
+
+  /* light */
+  --theme: #ffffff;
+  --entry: #f6f8f9;
+  --primary: #1b2228;
+  --content: #262e35;
+  --secondary: #66727c;
+  --tertiary: #c9d0d5;
+  --border: #e7eaec;
+  --code-bg: #f3f5f6;
+  --accent: #2c6569;
+}
+
+:root[data-theme="dark"] {
+  --theme: #03080c;
+  --entry: #0a1218;
+  --primary: #e3e8ec;
+  --content: #cfd7de;
+  --secondary: #8a97a2;
+  --tertiary: #3a4752;
+  --border: #18232c;
+  --code-bg: #0a1218;
+  --accent: #79aeb2;
+}
+
+/* List pages used a grey panel background; keep every page on the same ground. */
+.list,
+[data-theme="dark"] .list {
+  background: var(--theme);
+}
+
 body {
-  font-family: "Urbanist", sans-serif;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-.chroma {
-  background-color: unset !important;
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-.post-single .entry-cover {
-  margin-top: calc(var(--gap) * -1);
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.entry-cover {
-  width: 100dvw;
-  margin-left: calc(50% - 50dvw);
-  border-radius: 0;
-  max-height: 400px;
-  overflow: hidden;
+/* ---------- Header ---------- */
+
+.nav {
+  align-items: center;
 }
 
-.entry-cover img {
-  border-radius: 0;
-  width: 100%;
-  height: 400px;
-  object-fit: cover;
-  object-position: center center;
-  opacity: 0.6;
+.logo a {
+  font-size: 22px;
+  letter-spacing: 0.01em;
+}
+
+#menu a {
+  font-size: 16px;
+  color: var(--secondary);
+  transition: color 0.15s;
+}
+
+#menu a:hover {
+  color: var(--primary);
+}
+
+#menu .active {
+  color: var(--primary);
+  font-weight: 500;
+  border-bottom: 0;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* ---------- Main column ---------- */
+
+.main {
+  padding-top: calc(var(--gap) * 2);
+}
+
+.page-header,
+.post-header {
+  margin: 0 0 40px;
+}
+
+.page-header h1,
+.post-title {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.page-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-header h1 a {
+  display: inline-flex;
+  color: var(--secondary);
+  transition: color 0.15s;
+}
+
+.page-header h1 a:hover {
+  color: var(--accent);
+}
+
+.page-header h1 svg {
+  height: 20px;
+  width: 20px;
+}
+
+.breadcrumbs {
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.breadcrumbs a {
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.breadcrumbs a:hover {
+  color: var(--primary);
+}
+
+.breadcrumbs-sep {
+  color: var(--tertiary);
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Homepage profile ---------- */
+
+.profile_inner {
+  gap: 4px;
+}
+
+.profile img {
+  border-radius: 50%;
+  margin-bottom: 18px;
+  box-shadow: 0 0 0 6px var(--theme), 0 0 0 7px var(--border);
 }
 
 .profile h1 {
   font-weight: 300;
-  font-size: 2.5rem;
-  letter-spacing: 0.05em;
+  font-size: 2.75rem;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.profile_inner > span {
+  color: var(--secondary);
+  font-size: 18px;
+}
+
+.profile .social-icons {
+  margin-top: 14px;
+}
+
+.social-icons a {
+  color: var(--secondary);
+  transition: color 0.15s;
+}
+
+.social-icons a:hover {
+  color: var(--accent);
+}
+
+.social-icons a svg {
+  height: 22px;
+  width: 22px;
+}
+
+/* ---------- Posts index (grouped by year) ---------- */
+
+.post-year {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: baseline;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+
+.post-year:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.post-year-label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-year ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-year a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 6px 0;
+}
+
+.post-index-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary);
+  transition: color 0.15s;
+}
+
+.post-year a:hover .post-index-title {
+  color: var(--accent);
+}
+
+.post-year time {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Tags index ---------- */
+
+.terms-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.terms-tags li {
+  margin: 0;
+}
+
+.terms-tags a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  font-size: 16px;
+}
+
+.terms-tags a:hover {
+  border-color: var(--accent);
+  background: none;
+}
+
+.terms-tags sup,
+.terms-tags strong {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--secondary);
+  vertical-align: baseline;
+}
+
+/* ---------- Post page ---------- */
+
+/* Full-bleed cover that fades into the page instead of sitting at reduced opacity. */
+.entry-cover {
+  position: relative;
+  width: 100dvw;
+  margin-left: calc(50% - 50dvw);
+  max-height: 420px;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.post-single .entry-cover {
+  margin-top: calc(var(--gap) * -2);
+  margin-bottom: 8px;
+}
+
+.entry-cover img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 0;
+  opacity: 0.85;
+}
+
+.entry-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 45%, var(--theme));
+  pointer-events: none;
+}
+
+/* Poems: book serif, generous leading, stanzas clearly separated. */
+.post-content.poem {
+  margin: 0;
+  font-family: var(--font-poem);
+  font-size: 20px;
+  line-height: 1.75;
+  color: var(--content);
+  font-optical-sizing: auto;
+}
+
+.post-content.poem p {
+  margin-bottom: 1.6em;
+}
+
+/* Tag chips and the newer/older links */
+.post-footer {
+  margin-top: 56px;
+}
+
+.post-tags {
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.post-tags a {
+  padding: 0 14px;
+  line-height: 30px;
+  font-size: 14px;
+  color: var(--secondary);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.post-tags a:hover {
+  color: var(--primary);
+  border-color: var(--accent);
+  background: none;
+}
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.post-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.post-nav-older {
+  grid-column: 2;
+  text-align: right;
+}
+
+.post-nav-label {
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.post-nav-title {
+  font-family: var(--font-poem);
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--primary);
+  transition: color 0.15s;
+}
+
+.post-nav a:hover .post-nav-title {
+  color: var(--accent);
+}
+
+/* ---------- About, education, experience ---------- */
+
+.post-single .post-content {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.post-content a {
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+}
+
+.post-content a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* Each organisation starts a new section. */
+.post-content h2 {
+  margin: 48px 0 18px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.post-content h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Role block: title with dates beside it, then location and type below. */
+.post-content .role {
+  margin: 30px 0 10px;
+}
+
+.post-content h2 + .role {
+  margin-top: 0;
+}
+
+.role-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 24px;
+}
+
+.post-content .role-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--primary);
+}
+
+.role-dates {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.role-meta {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.post-content ul {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.post-content ul li {
+  position: relative;
+  margin-top: 8px;
+  padding-inline-start: 22px;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.post-content ul li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.8em;
+  width: 8px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Course lists on the education page: a label, then the courses in two columns. */
+.post-content ul li.course-list {
+  margin-top: 14px;
+  padding-inline-start: 0;
+}
+
+.post-content ul li.course-list::before {
+  content: none;
+}
+
+.course-list-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.post-content .course-list ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 28px;
+  margin: 0;
+  padding: 0;
+}
+
+.post-content .course-list ul li {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--content);
+}
+
+.post-content .course-list ul li::before {
+  content: none;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.footer a {
+  color: var(--secondary);
+  border-bottom: 0;
+}
+
+.footer a:hover {
+  color: var(--primary);
+}
+
+.not-found {
+  font-weight: 300;
+  color: var(--secondary);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 600px) {
+  .page-header h1,
+  .post-title {
+    font-size: 34px;
+  }
+
+  .post-year {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .post-content .course-list ul {
+    grid-template-columns: 1fr;
+  }
+
+  .post-content.poem {
+    font-size: 18px;
+  }
+
+  .post-nav-title {
+    font-size: 19px;
+  }
+
+  .entry-cover,
+  .entry-cover img {
+    height: 260px;
+    max-height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

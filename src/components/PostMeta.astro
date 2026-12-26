@@ -8,4 +8,6 @@ interface Props {
 }
 const { date, readingTime, wordCount } = Astro.props;
 ---
-<span title={dateTitle(date)}>{formatDate(date)}</span>&nbsp;·&nbsp;<span>{readingTime} min</span>&nbsp;·&nbsp;<span>{wordCount} words</span>
+<time datetime={date} title={dateTitle(date)}>{formatDate(date)}</time>
+<span>{readingTime} min read</span>
+<span>{wordCount} words</span>

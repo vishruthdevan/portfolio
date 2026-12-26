@@ -25,8 +25,8 @@ export async function getStats(entry: CollectionEntry<'posts' | 'pages'>): Promi
 export const tagSlug = (tag: string) =>
   tag.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
 
-/** Hugo showed tags title-cased on post pages ("poem" -> "Poem"). */
-export const tagTitle = (tag: string) => tag.replace(/\b\w/g, (c) => c.toUpperCase());
+/** Tags are shown in lower case everywhere ("Poem" -> "poem"). */
+export const tagLabel = (tag: string) => tag.toLowerCase();
 
 /** Every tag used by a published post, with its posts. */
 export async function getTags(): Promise<Map<string, { name: string; posts: Post[] }>> {

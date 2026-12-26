@@ -10,12 +10,12 @@ ShowBreadCrumbs: false
 ## Juniper Square
 
 **Software Engineer 1**  
-Jan 2026 - Present | San Francisco (Remote) | Full-time
+Jan 2026 - Present | New York, NY
 
 * Working on the agent memory service, the AI user interface, and complex financial reporting for private markets
 
 **Artificial Intelligence Engineer Intern**  
-Jun 2025 - Dec 2025 | San Francisco (Remote) | Full-time
+Jun 2025 - Dec 2025 | New York, NY
 
 * Crafted prompts for Q&A help agents and the intent router agent using Anthropic's guidelines for prompt engineering
 * Added the ability to design and build tools using the factory pattern in the internal AI SDK for generating MCP servers and the tools served through them. Added custom middleware to handle business logic and context passing so other developers could focus solely on their agent logic
@@ -28,7 +28,7 @@ Jun 2025 - Dec 2025 | San Francisco (Remote) | Full-time
 ## Arklex.AI
 
 **Software Development Engineer Intern**  
-May 2025 - Aug 2025 | New York | Full-time
+May 2025 - Aug 2025 | New York, NY
 
 * Contributed to the open-source Arklex framework by developing an agent component that integrates into its taskgraph, inspired by n8n.io-style node orchestration
 * Implemented asynchronous voice assistant capabilities using Pipecat, integrating multiple TTS/STT providers (Deepgram, ElevenLabs, Cartesia)
@@ -38,14 +38,14 @@ May 2025 - Aug 2025 | New York | Full-time
 ## Columbia University
 
 **Graduate Researcher @ CRIS Laboratory**
-Jan 2025 - May 2025 | New York | Part-time
+Jan 2025 - May 2025 | New York, NY
 
 * Studied protein residue interactions in AlphaFold predictions to explore attention-weighted relationships across protein families
 * Conducted Zipfian analysis of chemical "tokens" in attention space, applying power law characterization to ranked residue pairs
 * Identified dominant interaction patterns (e.g., hydrophobic and charged pairs), revealing natural language-like distributions
 
 **Teaching Assistant @ School of International and Public Affairs**
-Jan 2025 - May 2025 | New York | Part-time
+Jan 2025 - May 2025 | New York, NY
 
 * Assisted Professor Sameer Maskey with the course Artificial Intelligence in Public Policy (INAFU6009), teaching AI fundamentals, including machine learning algorithms, data structures, and programming basics
 * Mentored students through hands-on AI solution development, guiding them from problem identification to implementation using real-world datasets and open-source tools like TensorFlow and PyTorch
@@ -55,7 +55,7 @@ Jan 2025 - May 2025 | New York | Part-time
 ## Go Plus  
 
 **Software Development Engineer**  
-Oct 2023 - May 2024 | Ottawa (Remote)
+Oct 2023 - May 2024 | Vellore, India
 
 * Built RESTful APIs for a Learning Management System using Django Rest Framework, facilitating test-taking, question creation, and study material management
 * Developed and integrated an LLM Agent leveraging OpenAI's GPT-4, streamlining the process of generating 20 questions, from manual effort of one hour to a 3-minute serverless asynchronous task on Azure Functions
@@ -63,7 +63,7 @@ Oct 2023 - May 2024 | Ottawa (Remote)
 * Automated AWS infrastructure with Amazon CDK, reducing task time from 2 hours to 200 seconds. Used Terraform to deploy AKS clusters for efficient Azure service management
 
 **Software Development Engineer Intern**  
-Feb 2023 - Jul 2023 | Ottawa (Remote)
+Feb 2023 - Jul 2023 | Vellore, India
 
 * Designed and implemented a CI/CD pipeline using GitHub Actions to run automated tests during deployment, reducing downtime from 14 minutes to 1 minute and significantly improving deployment speed and system reliability
 * Integrated Stripe payments implementing webhooks to handle transactions in real time and manage payment events for the three types of payment plans available to customers
