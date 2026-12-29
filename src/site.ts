@@ -23,6 +23,7 @@ export const MENU: { name: string; url: string }[] = [
   { name: 'education', url: '/education/' },
   { name: 'experience', url: '/experience/' },
   { name: 'posts', url: '/posts/' },
+  { name: 'exposures', url: '/exposures/' },
   {
     name: 'resume',
     url: 'https://drive.google.com/file/d/1OP_N_S2l5pUGqzloqg_aEG5Qiazjjldk/view?usp=sharing',

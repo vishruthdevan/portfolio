@@ -21,6 +21,8 @@ interface Props {
   };
   jsonLd?: object[];
   keywords?: string[];
+  /** Use the full navigation width instead of the reading width (exposures). */
+  wide?: boolean;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   article,
   jsonLd = [],
   keywords = title ? [] : SITE.keywords,
+  wide = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
@@ -109,7 +112,7 @@ const isProd = import.meta.env.PROD;
 </head>
 <body id="top">
   <Header />
-  <main>
+  <main class:list={{ wide }}>
     <slot />
   </main>
   <Footer />
@@ -123,5 +126,9 @@ const isProd = import.meta.env.PROD;
     max-width: calc(var(--main-width) + var(--gap) * 2);
     margin: auto;
     padding: calc(var(--gap) * 2) var(--gap) var(--gap);
+  }
+
+  main.wide {
+    max-width: calc(var(--nav-width) + var(--gap) * 2);
   }
 </style>

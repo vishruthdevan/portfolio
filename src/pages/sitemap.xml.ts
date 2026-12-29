@@ -11,6 +11,7 @@ export async function GET() {
     { path: '/', lastmod: latest },
     { path: '/posts/', lastmod: latest },
     ...posts.map((p) => ({ path: `/posts/${p.id}/`, lastmod: p.data.date })),
+    { path: '/exposures/' },
     { path: '/tags/', lastmod: latest },
     ...[...tags].map(([slug, { posts }]) => ({ path: `/tags/${slug}/`, lastmod: posts[0].data.date })),
     { path: '/about/' },
